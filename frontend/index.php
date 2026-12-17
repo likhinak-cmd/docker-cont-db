@@ -7,7 +7,7 @@
   /* Connect to MySQL and select the database. */
   $connection = mysqli_connect(DB_SERVER, DB_USERNAME, DB_PASSWORD);
 
-  echo DB_SERVER.'----------'.DB_USERNAME.'----'.DB_PASSWORD; die();
+  
   
   echo "Connection failed: " . mysqli_connect_error();
 
