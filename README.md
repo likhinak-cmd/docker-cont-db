@@ -11,8 +11,11 @@ This application run with containerization concepts
 ## Project Structure
 
 docker-cont-db/
+
   ├── Dockerfile                 # file for create image
+  
   ├── dbinc.info                # db configuration data
+  
   ├── index.php                 # lading page
 
 
@@ -20,8 +23,11 @@ docker-cont-db/
 
 ## create a network
 docker network create -d bridge mynetwork
+
 **Simple build:**
+
 docker build -t phpdbapp .
+
 docker run -dit -p 80:80 --network=mynetwork phpdbapp
 
 ## docker container for mysql
