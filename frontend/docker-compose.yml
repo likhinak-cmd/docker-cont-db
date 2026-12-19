@@ -45,6 +45,6 @@ volumes:
   mysql-data
 
 networks:
-  mynetwork
+  mynetwork:
 
 
