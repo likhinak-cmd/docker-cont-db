@@ -1,0 +1,50 @@
+
+version: 3.8
+services:
+  mysql:
+    container_name: mysql
+    image:mysql: 8.4
+    environment:
+      MYSQL_DATABASE: "course"
+      MYSQL_ROOT_PASSWORD: "root"
+    ports:
+      - "3306:3306"
+    volume:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - mynetwork
+    restart: always
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pAdmin123"]
+      intervel: 10s
+      timeout:5s
+      retries:5
+      start_period:60s
+
+  phpapp:
+    build:
+      context: .
+    container_name: phpdb
+    ports:
+      - "80:80"
+    network: 
+      - mynetwork
+    depends-on:
+      - mysql
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "culr -f http://localhost:5000/health || exit 1"]
+      intervel: 10s
+      timeout:5s
+      retries:5
+      start_period:60s
+
+
+
+volumes:
+  mysql-data
+
+network:
+  mynetwork
+
+
