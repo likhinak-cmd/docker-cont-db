@@ -17,9 +17,9 @@ services:
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pAdmin123"]
       intervel: 10s
-      timeout:5s
-      retries:5
-      start_period:60s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
 
   phpapp:
     build:
@@ -35,9 +35,9 @@ services:
     healthcheck:
       test: ["CMD-SHELL", "culr -f http://localhost:5000/health || exit 1"]
       intervel: 10s
-      timeout:5s
-      retries:5
-      start_period:60s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
 
 
 
