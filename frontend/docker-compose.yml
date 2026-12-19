@@ -42,7 +42,7 @@ services:
 
 
 volumes:
-  mysql-data
+  mysql-data:
 
 networks:
   mynetwork:
