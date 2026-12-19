@@ -6,7 +6,7 @@ services:
     image: mysql:8.4
     environment:
       MYSQL_DATABASE: "course"
-      MYSQL_ROOT_PASSWORD: "root"
+      MYSQL_ROOT_PASSWORD: "Admin123"
     ports:
       - "3306:3306"
     volumes:
