@@ -26,7 +26,7 @@ services:
       context: .
     container_name: phpdb
     ports:
-      - "80:80"
+      - "5000:5000"
     network: 
       - mynetwork
     depends-on:
