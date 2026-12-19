@@ -27,7 +27,7 @@ services:
     container_name: phpdb
     ports:
       - "5000:5000"
-    network: 
+    networks: 
       - mynetwork
     depends_on:
       - mysql
@@ -44,7 +44,7 @@ services:
 volumes:
   mysql-data
 
-network:
+networks:
   mynetwork
 
 
