@@ -29,7 +29,7 @@ services:
       - "5000:5000"
     network: 
       - mynetwork
-    depends-on:
+    depends_on:
       - mysql
     restart: always
     healthcheck:
